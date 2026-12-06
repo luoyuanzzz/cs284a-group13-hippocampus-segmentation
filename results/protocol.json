@@ -1,0 +1,30 @@
+{
+  "manifest_sha256": "d1278bfbacf620141ca4438ae5870823a7f39461f0e7c024a03a7cc259c8c01e",
+  "trainer_sha256": "6bdd96d1a75f9d06952ac3b924280966eac3eebf09aa8d5be0bb41f621124349",
+  "counts": {
+    "train": 182,
+    "val": 39,
+    "test": 39
+  },
+  "train_slices": 9075,
+  "validation_slices": 1967,
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "device": "mps",
+  "threads": 4,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "architecture": "2D U-Net widths 8/16/32",
+  "width": 8,
+  "epochs": 12,
+  "batch_size": 64,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "loss": "cross entropy plus foreground soft Dice; padding masked",
+  "seed_pairing": "identical initialization hash and epoch permutations per arm",
+  "selection": "highest validation volume-level foreground macro Dice; earliest tie",
+  "inference": "argmax center-slice prediction; cropped and reconstructed before metrics"
+}

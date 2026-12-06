@@ -1,0 +1,394 @@
+{
+  "test_case_count": 39,
+  "test_case_ids": [
+    "hippocampus_001",
+    "hippocampus_004",
+    "hippocampus_037",
+    "hippocampus_042",
+    "hippocampus_046",
+    "hippocampus_090",
+    "hippocampus_091",
+    "hippocampus_098",
+    "hippocampus_099",
+    "hippocampus_125",
+    "hippocampus_136",
+    "hippocampus_164",
+    "hippocampus_172",
+    "hippocampus_177",
+    "hippocampus_180",
+    "hippocampus_181",
+    "hippocampus_199",
+    "hippocampus_224",
+    "hippocampus_226",
+    "hippocampus_230",
+    "hippocampus_234",
+    "hippocampus_238",
+    "hippocampus_245",
+    "hippocampus_249",
+    "hippocampus_253",
+    "hippocampus_274",
+    "hippocampus_277",
+    "hippocampus_296",
+    "hippocampus_301",
+    "hippocampus_305",
+    "hippocampus_308",
+    "hippocampus_309",
+    "hippocampus_311",
+    "hippocampus_322",
+    "hippocampus_325",
+    "hippocampus_331",
+    "hippocampus_351",
+    "hippocampus_368",
+    "hippocampus_390"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "definitions": {
+    "labels": {
+      "1": "anterior",
+      "2": "posterior"
+    },
+    "dice": "2 * intersection / (reference count + prediction count), using full unpadded volumes.",
+    "empty_masks": "Both empty for a class is undefined and excluded; exactly one empty gives zero.",
+    "macro": "Mean of defined foreground classes per model and volume; undefined if neither is defined.",
+    "delta": "Context minus single-slice. Each pair contributes only if both model values are defined for that metric.",
+    "pooled": "Summaries of all defined seed-volume values; the same volume can contribute once per seed.",
+    "seed_averaged_per_volume_delta": "Average each volume's defined paired deltas across seeds, then weight each volume equally.",
+    "across_seed_mean_delta": "Summarize the equally weighted per-seed mean paired deltas; SD is across seeds.",
+    "bootstrap": "Descriptive percentile interval from 10000 resamples of volume-level paired deltas with replacement (RNG seed 2026), conditional on the chosen seeds. No patient linkage is assumed or tested, so these are not subject-level intervals and do not establish independence or significance. Interval omitted when fewer than two deltas are defined.",
+    "overlays": "Select the highest and lowest volumes by mean paired macro Dice delta across seeds, even when both have the same sign. Pick the seed closest to the selected volume's mean. Pick a coronal slice by highest or lowest defined paired slice Dice delta, then larger reference foreground, then smaller slice index. If all foreground slices have undefined paired Dice, use signed voxel error reduction instead. With only one ranked volume, it can appear in both example slots."
+  },
+  "overall": {
+    "single": {
+      "anterior": {
+        "n": 117,
+        "mean": 0.8620631600364473,
+        "sd": 0.04678584668882637,
+        "median": 0.8642857142857143
+      },
+      "posterior": {
+        "n": 117,
+        "mean": 0.8536170948470009,
+        "sd": 0.04675902973527246,
+        "median": 0.8656616415410385
+      },
+      "macro": {
+        "n": 117,
+        "mean": 0.8578401274417241,
+        "sd": 0.04296878989804409,
+        "median": 0.8662756666474455
+      }
+    },
+    "context": {
+      "anterior": {
+        "n": 117,
+        "mean": 0.8699988670238168,
+        "sd": 0.043127403281143326,
+        "median": 0.8778436245459759
+      },
+      "posterior": {
+        "n": 117,
+        "mean": 0.8585797345135703,
+        "sd": 0.04671111069366196,
+        "median": 0.8730734360834089
+      },
+      "macro": {
+        "n": 117,
+        "mean": 0.8642893007686936,
+        "sd": 0.04221820288008034,
+        "median": 0.8710932069716404
+      }
+    },
+    "delta": {
+      "anterior": {
+        "n": 117,
+        "mean": 0.007935706987369477,
+        "sd": 0.023289852427199595,
+        "median": 0.008831946924797052
+      },
+      "posterior": {
+        "n": 117,
+        "mean": 0.00496263966656941,
+        "sd": 0.022918961387668624,
+        "median": 0.003833625134885943
+      },
+      "macro": {
+        "n": 117,
+        "mean": 0.00644917332696945,
+        "sd": 0.019955428943736968,
+        "median": 0.005452747681656933
+      }
+    }
+  },
+  "per_seed": {
+    "11": {
+      "single": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8667313513366475,
+          "sd": 0.0405929486905891,
+          "median": 0.8722517058377559
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.855628271202392,
+          "sd": 0.04769160001264064,
+          "median": 0.867437483194407
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.8611798112695198,
+          "sd": 0.04143070501544558,
+          "median": 0.8707843603116097
+        }
+      },
+      "context": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8702873405344383,
+          "sd": 0.043365283549055236,
+          "median": 0.8778436245459759
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.8584761972763556,
+          "sd": 0.049360722036906494,
+          "median": 0.8728246318607764
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.864381768905397,
+          "sd": 0.04443993254517833,
+          "median": 0.8716180997129461
+        }
+      },
+      "delta": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.0035559891977907823,
+          "sd": 0.02320127339595689,
+          "median": 0.005591918708219956
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.0028479260739635182,
+          "sd": 0.020970678448582393,
+          "median": 0.0016757855915621178
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.0032019576358771505,
+          "sd": 0.018832026122962146,
+          "median": 0.0023882362233531573
+        }
+      }
+    },
+    "22": {
+      "single": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8543239284133602,
+          "sd": 0.056041896883583166,
+          "median": 0.8622028141678797
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.851219955072165,
+          "sd": 0.05173278683269402,
+          "median": 0.8695110557458735
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.8527719417427627,
+          "sd": 0.04842399457541454,
+          "median": 0.8617358904695992
+        }
+      },
+      "context": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8683871840658747,
+          "sd": 0.04729472131952842,
+          "median": 0.8762035763411279
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.858957345077103,
+          "sd": 0.04447520836088302,
+          "median": 0.8730734360834089
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.8636722645714886,
+          "sd": 0.042084784565239654,
+          "median": 0.867120074850111
+        }
+      },
+      "delta": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.014063255652514485,
+          "sd": 0.02681689416284021,
+          "median": 0.0129214679316495
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.007737390004938005,
+          "sd": 0.02350501461971929,
+          "median": 0.007027048159818028
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.010900322828726253,
+          "sd": 0.023103911015114557,
+          "median": 0.012168202139655526
+        }
+      }
+    },
+    "33": {
+      "single": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8651342003593344,
+          "sd": 0.04242586315512444,
+          "median": 0.8688925081433225
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.8540030582664454,
+          "sd": 0.04139230637804757,
+          "median": 0.860188851660067
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.85956862931289,
+          "sd": 0.03916456191984887,
+          "median": 0.8669535980034201
+        }
+      },
+      "context": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.8713220764711375,
+          "sd": 0.039445219314790704,
+          "median": 0.8831168831168831
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.8583056611872524,
+          "sd": 0.04739053090443005,
+          "median": 0.8740978348035284
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.8648138688291948,
+          "sd": 0.04116091134801023,
+          "median": 0.8710932069716404
+        }
+      },
+      "delta": {
+        "anterior": {
+          "n": 39,
+          "mean": 0.006187876111803165,
+          "sd": 0.018357508141000435,
+          "median": 0.0030081533918205894
+        },
+        "posterior": {
+          "n": 39,
+          "mean": 0.004302602920806707,
+          "sd": 0.024459944735682762,
+          "median": 0.006556719753297413
+        },
+        "macro": {
+          "n": 39,
+          "mean": 0.005245239516304945,
+          "sd": 0.017162074735678868,
+          "median": 0.004775913841996493
+        }
+      }
+    }
+  },
+  "across_seed_mean_delta": {
+    "anterior": {
+      "n": 3,
+      "mean": 0.007935706987369477,
+      "sd": 0.005467343657099642,
+      "median": 0.006187876111803165
+    },
+    "posterior": {
+      "n": 3,
+      "mean": 0.0049626396665694095,
+      "sd": 0.0025106673938203932,
+      "median": 0.004302602920806707
+    },
+    "macro": {
+      "n": 3,
+      "mean": 0.00644917332696945,
+      "sd": 0.003987894071557508,
+      "median": 0.005245239516304945
+    }
+  },
+  "seed_averaged_per_volume_delta": {
+    "anterior": {
+      "n": 39,
+      "mean": 0.007935706987369479,
+      "sd": 0.014217069851792656,
+      "median": 0.007782334389556149,
+      "bootstrap_95_ci": [
+        0.0036137064729317068,
+        0.012372232195088395
+      ]
+    },
+    "posterior": {
+      "n": 39,
+      "mean": 0.004962639666569411,
+      "sd": 0.016546176312283094,
+      "median": 0.006492708027328338,
+      "bootstrap_95_ci": [
+        -0.00014392067170221646,
+        0.010141592215969664
+      ]
+    },
+    "macro": {
+      "n": 39,
+      "mean": 0.0064491733269694505,
+      "sd": 0.012653953908233392,
+      "median": 0.006158767952150017,
+      "bootstrap_95_ci": [
+        0.002631887845392656,
+        0.010447939226605871
+      ]
+    }
+  },
+  "overlay_examples": {
+    "high_gain": {
+      "file": "overlay_high_gain.png",
+      "case_id": "hippocampus_090",
+      "seed": 22,
+      "coronal_slice_zero_based": 27,
+      "seed_averaged_volume_macro_delta": 0.03484142215960336,
+      "representative_seed_volume_macro": {
+        "single": 0.8707538573807306,
+        "context": 0.9053247260441072,
+        "delta": 0.03457086866337655
+      },
+      "slice_macro_delta": 0.7591119193756157
+    },
+    "low_gain": {
+      "file": "overlay_low_gain.png",
+      "case_id": "hippocampus_091",
+      "seed": 11,
+      "coronal_slice_zero_based": 28,
+      "seed_averaged_volume_macro_delta": -0.020824068488065988,
+      "representative_seed_volume_macro": {
+        "single": 0.8958306638123827,
+        "context": 0.8810461796088366,
+        "delta": -0.014784484203546167
+      },
+      "slice_macro_delta": -0.16764995083579154
+    }
+  }
+}

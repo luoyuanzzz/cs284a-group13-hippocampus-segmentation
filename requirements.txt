@@ -1,0 +1,5 @@
+numpy>=1.26
+torch>=2.6
+matplotlib>=3.8
+notebook>=7
+nibabel>=5.3

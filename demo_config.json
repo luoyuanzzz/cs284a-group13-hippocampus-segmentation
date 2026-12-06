@@ -1,0 +1,70 @@
+{
+  "demo_cases": [
+    "hippocampus_090",
+    "hippocampus_091"
+  ],
+  "overlay_slices": {
+    "hippocampus_090": 27,
+    "hippocampus_091": 28
+  },
+  "overlay_seeds": {
+    "hippocampus_090": 22,
+    "hippocampus_091": 11
+  },
+  "test_canvas": [
+    48,
+    44
+  ],
+  "width": 8,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "checkpoints": [
+    {
+      "seed": 11,
+      "mode": "single",
+      "file": "models/11_single.pt",
+      "epoch": 10,
+      "sha256": "8af42523430d2b42b70819764b2abf5b91fb177d2817f8ab43bd0b3e74ae7ae4"
+    },
+    {
+      "seed": 11,
+      "mode": "context",
+      "file": "models/11_context.pt",
+      "epoch": 12,
+      "sha256": "d459b4f1e58400527d18e79ab5b97c38a87606b1825b3bf525e625d8f90e58cf"
+    },
+    {
+      "seed": 22,
+      "mode": "single",
+      "file": "models/22_single.pt",
+      "epoch": 10,
+      "sha256": "2ef985c0524e688c88c051f917341160d32164bf5bcfd5ec350bbb7f2f34243d"
+    },
+    {
+      "seed": 22,
+      "mode": "context",
+      "file": "models/22_context.pt",
+      "epoch": 10,
+      "sha256": "d116834f3b4096fae6ad53bd44aa115b27980259eecbcbf03e125c6cbfb0b17c"
+    },
+    {
+      "seed": 33,
+      "mode": "single",
+      "file": "models/33_single.pt",
+      "epoch": 11,
+      "sha256": "9134f69a9d30488ef117a96dcfdc151260082b9564689cc263785ded59a6d920"
+    },
+    {
+      "seed": 33,
+      "mode": "context",
+      "file": "models/33_context.pt",
+      "epoch": 12,
+      "sha256": "bca3aa162def02735bcb2bd8d85be27a3540a924d2f65a500d3f4b7e5aaebaee"
+    }
+  ],
+  "benchmark_archive": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task04_Hippocampus.tar",
+  "benchmark_archive_md5": "9d24dba78a72977dbd1d2e110310f31b"
+}

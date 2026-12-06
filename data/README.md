@@ -1,0 +1,5 @@
+# Demo data
+
+These two cropped T1 MRI volumes and manual masks are derived from the Medical Segmentation Decathlon Task04_Hippocampus dataset (Vanderbilt University Medical Center). The authors are Antonelli et al., [Nature Communications 13, 4128 (2022)](https://doi.org/10.1038/s41467-022-30695-9). The release is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) in the [AWS Open Data Registry](https://registry.opendata.aws/msd/).
+
+Each NPZ contains image, mask, and affine_ras. We losslessly permuted or flipped the source voxel axes to RAS orientation, standardized intensity per volume, and stored coronal arrays in Y, Z, X order. Labels: 0 background, 1 anterior, 2 posterior. The affine maps canonical X, Y, Z indices to world coordinates. The sample IDs are official volume identifiers, not participant identifiers. Both examples are held out; we chose them after evaluation to illustrate a gain and a failure. Redistribution of these derived arrays retains the upstream CC BY-SA 4.0 license.
